@@ -1,6 +1,7 @@
+import { safeExternalUrl } from '../lib/safeExternalUrl'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Camera, FileText, Edit, History, Megaphone, SearchCheck, Trash2, Users } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Camera, FileText, Edit, History, Megaphone, SearchCheck, Trash2, Users } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import PropertyForm from '../components/PropertyForm'
 import EntityFilesPanel from '../components/EntityFilesPanel'
@@ -19,6 +20,7 @@ const PropertyDetailPage = () => {
   const { user } = useAuth()
   const { data, isPending: loading, removeProperty } = usePropertyCatalog(user?.id)
   const property = data?.properties.find(item => item.id === id) || null
+  const sourceUrl = safeExternalUrl(property?.sourceUrl)
   const ownerLinks = property ? data?.propertyOwners[property.id] || [] : []
   const owners = ownerLinks.flatMap(link => {
     const client = data?.clients.find(item => item.id === link.clientId)
@@ -250,6 +252,19 @@ const PropertyDetailPage = () => {
           </div>
 
           <div className="space-y-6">
+            <section aria-label="Исходное объявление" className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">Исходное объявление</h3>
+              {sourceUrl ? <>
+                <p className="mb-4 break-all text-sm text-gray-500 dark:text-gray-400">{new URL(sourceUrl).hostname.replace(/^www\./, '')}</p>
+                <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-medium text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
+                  <ExternalLink size={18} className="shrink-0" aria-hidden="true" />
+                  <span>Открыть объявление<span className="sr-only"> в новой вкладке</span></span>
+                </a>
+              </> : <>
+                <p className="mb-3 text-sm text-gray-500 dark:text-gray-400">{property.sourceUrl ? 'Проверьте ссылку на объявление в карточке объекта.' : 'Ссылка на объявление пока не добавлена.'}</p>
+                <button type="button" onClick={() => setIsEditModalOpen(true)} className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400">{property.sourceUrl ? 'Исправить ссылку' : 'Добавить ссылку'}</button>
+              </>}
+            </section>
             {owners.length > 0 && (
               <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Собственники</h3>
