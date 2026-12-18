@@ -1,7 +1,7 @@
 {
   "name": "kvarto-crm",
   "private": true,
-  "version": "1.11.2",
+  "version": "1.11.3",
   "description": "KvartoCRM — облачный офис для специалистов по недвижимости",
   "author": "KvartoCRM",
   "type": "module",
@@ -37,14 +37,14 @@
     "@supabase/supabase-js": "^2.110.0",
     "@tanstack/react-query": "^5.102.8",
     "clsx": "^2.1.1",
-    "electron-updater": "^6.8.9",
+    "electron-updater": "^6.8.11",
     "framer-motion": "^11.11.9",
     "lucide-react": "^0.451.0",
     "mammoth": "^1.13.0",
     "pdfjs-dist": "^6.5.438",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^7.18.2",
+    "react-router-dom": "^7.18.8",
     "recharts": "^2.11.0",
     "tailwind-merge": "^2.5.3",
     "zustand": "^5.0.0"
@@ -99,5 +99,10 @@
         "channel": "latest"
       }
     ]
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "7.8.6"
+    }
   }
 }
